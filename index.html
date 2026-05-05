@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garuda Hitech Scalper</title>
+    <style>
+        body { background: #000; color: #00f2ff; font-family: sans-serif; margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        
+        .header-panel {
+            background: #050505;
+            border-bottom: 2px solid #00f2ff;
+            padding: 5px;
+            height: 190px; /* Exact space for meter */
+            box-shadow: 0 0 15px #00f2ff55;
+        }
+
+        .meter-wrapper {
+            width: 100%;
+            height: 160px;
+            background: #111;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        #chart-frame {
+            flex-grow: 1;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <div style="font-size: 10px; text-align: center; margin-bottom: 5px; letter-spacing: 2px;">🦅 GARUDA INTELLIGENCE SCALPER</div>
+        <div class="meter-wrapper">
+            <div class="tradingview-widget-container">
+                <div class="tradingview-widget-container__widget"></div>
+                <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>
+                {
+                    "interval": "1m",
+                    "width": "100%",
+                    "isTransparent": true,
+                    "height": "100%",
+                    "symbol": "BINANCE:BTCUSDT",
+                    "showIntervalTabs": true,
+                    "displayMode": "multiple",
+                    "locale": "in",
+                    "colorTheme": "dark"
+                }
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div id="chart-frame">
+        <div id="tv_chart_logic" style="width:100%; height:100%;"></div>
+    </div>
+
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script>
+        new TradingView.widget({
+            "autosize": true,
+            "symbol": "BINANCE:BTCUSDT",
+            "interval": "1",
+            "theme": "dark",
+            "style": "1",
+            "locale": "in",
+            "container_id": "tv_chart_logic",
+            "allow_symbol_change": true,
+            "studies": ["EMA@tv-basicstudies", "RSI@tv-basicstudies"]
+        });
+    </script>
+</body>
+</html>
